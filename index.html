@@ -13,121 +13,198 @@
   <script type="module" src="progress.js"></script>
 </head>
 <body>
-  <header class="intro">
-    <h1>Sripal Gurijala</h1>
-    <p class="pitch">Software engineer with about 5 years across Java/Spring Boot backends and Python data pipelines. MSc in Data &amp; Computational Science, University College Dublin.</p>
-    <p class="where">Dublin, Ireland</p>
-    <ul class="contact">
-      <li><a href="https://github.com/QuestyQ">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/saisripalg/">LinkedIn</a></li>
-      <li><a href="mailto:gvssripal@gmail.com">gvssripal@gmail.com</a></li>
-    </ul>
+  <nav class="topbar" aria-label="Main">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">Sripal Gurijala</a>
+      <ul class="topbar-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-panel">
+      <div class="hero-text">
+        <h1>Sripal Gurijala</h1>
+        <p class="pitch">Software engineer with about 5 years across Java/Spring Boot backends and Python data pipelines. MSc in Data &amp; Computational Science, University College Dublin.</p>
+        <p class="hero-where">Based in Dublin, Ireland</p>
+        <p class="actions">
+          <a class="button button-light" href="#projects">View projects</a>
+          <a class="button button-outline" href="#contact">Get in touch</a>
+        </p>
+      </div>
+      <div class="portrait" aria-hidden="true"><span>SG</span></div>
+    </div>
   </header>
 
   <main>
-    <section class="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-inner">
+        <h2 id="projects-title">Projects</h2>
+        <p class="section-lead">What I'm building now, and what I've shipped.</p>
 
-      <article class="project project-current">
-        <div class="project-head">
-          <h3>bello-api</h3>
-          <p class="links">
-            <a href="https://github.com/QuestyQ/bello-api">Code</a>
-            <a href="https://github.com/QuestyQ/bello-api/blob/main/docs/ROADMAP.md">Roadmap</a>
-          </p>
+        <div class="cards">
+          <article class="card card-current reveal">
+            <figure class="card-media">
+              <img src="assets/bello-flow.svg" width="640" height="400" loading="lazy" alt="Diagram of the bello-api Week 1 design: a request passes a JWT security filter, the controller with validation, the service and the repository down to PostgreSQL, and returns 201 Created or a problem+json error.">
+            </figure>
+            <div class="card-body">
+              <p class="card-status">Building now</p>
+              <h3>bello-api</h3>
+              <p>Backend for Bello, an app for shift workers: rosters across timezones, schedule sharing and household money. Built week by week, with every design decision written up next to the test that backs it.</p>
+              <ul class="badges" aria-label="Built with">
+                <li>Java 25</li><li>Spring Boot 4</li><li>PostgreSQL</li><li>Flyway</li><li>Testcontainers</li><li>GitHub Actions</li>
+              </ul>
+              <p class="progress" data-progress>Built in public, one step a day: see the roadmap.</p>
+              <p class="card-links">
+                <a href="https://github.com/QuestyQ/bello-api">Code</a>
+                <a href="https://github.com/QuestyQ/bello-api/blob/main/docs/ROADMAP.md">Roadmap</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <figure class="card-media">
+              <img src="assets/novelbite.webp" width="960" height="600" loading="lazy" alt="NovelBite's Discover screen: a ranked queue of five meals with nutrition and satiety scores, and the top pick shown in detail.">
+            </figure>
+            <div class="card-body">
+              <h3>NovelBite</h3>
+              <p>Meal recommendation app from my MSc portfolio. It ranks a five-item queue by novelty, nutrition and satiety, built on a deterministic Excel-to-JSON data pipeline with Supabase Row Level Security.</p>
+              <ul class="badges" aria-label="Built with">
+                <li>JavaScript</li><li>Vite</li><li>Supabase</li><li>Cloudflare</li>
+              </ul>
+              <p class="card-links">
+                <a href="https://novelbite.hakunamatatagvs.workers.dev">Live demo</a>
+                <a href="https://github.com/QuestyQ/novelbite">Code</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <figure class="card-media">
+              <img src="assets/event-flow.svg" width="640" height="400" loading="lazy" alt="Flow of the reliable event processing service: a repeated Idempotency-Key returns the stored event; a new event is saved and processed, retried after 200 ms and 400 ms on failure, and moved to a dead-letter table after three failed attempts.">
+            </figure>
+            <div class="card-body">
+              <h3>Reliable event processing service</h3>
+              <p>Idempotent event ingestion: repeated requests are caught by their idempotency key, failures retry with exponential backoff, and events that keep failing are kept in a dead-letter queue.</p>
+              <ul class="badges" aria-label="Built with">
+                <li>Java 17</li><li>Spring Boot 3</li><li>PostgreSQL</li><li>Flyway</li><li>Docker Compose</li>
+              </ul>
+              <p class="card-links">
+                <a href="https://github.com/QuestyQ/reliable-event-processing-service">Code</a>
+              </p>
+            </div>
+          </article>
         </div>
-        <div class="project-body">
-          <p>Backend for Bello, an app for shift workers: rosters across timezones, schedule sharing and household money. Built week by week, with every design decision written up next to the test that backs it.</p>
-          <p class="stack">Java 25, Spring Boot 4, PostgreSQL, Flyway, Testcontainers, GitHub Actions</p>
-          <p class="progress" data-progress>Built in public, one step a day: see the roadmap.</p>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
-          <h3>NovelBite</h3>
-          <p class="links">
-            <a href="https://novelbite.hakunamatatagvs.workers.dev">Live demo</a>
-            <a href="https://github.com/QuestyQ/novelbite">Code</a>
-          </p>
-        </div>
-        <div class="project-body">
-          <p>Meal recommendation app from my MSc portfolio. It ranks a five-item queue by novelty, nutrition and satiety, built on a deterministic Excel-to-JSON data pipeline with Supabase Row Level Security.</p>
-          <p class="stack">JavaScript, Vite, Supabase, Cloudflare</p>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
-          <h3>Reliable event processing service</h3>
-          <p class="links">
-            <a href="https://github.com/QuestyQ/reliable-event-processing-service">Code</a>
-          </p>
-        </div>
-        <div class="project-body">
-          <p>Idempotent event ingestion: repeated requests are caught by their idempotency key, failures retry with exponential backoff, and events that keep failing are kept in a dead-letter queue.</p>
-          <p class="stack">Java 17, Spring Boot 3, PostgreSQL, Flyway, Docker Compose</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="path" aria-labelledby="path-title">
-      <h2 id="path-title">Experience and education</h2>
-
-      <ol class="axis" aria-hidden="true">
-        <li>2020</li><li>2021</li><li>2022</li><li>2023</li><li>2024</li><li>2025</li><li>2026</li>
-      </ol>
-
-      <article class="stint stint-study" style="--start: 68; --end: 80">
-        <h3>MSc Data &amp; Computational Science, University College Dublin</h3>
-        <p class="when">Dublin, Ireland. Sep 2025 – Sep 2026</p>
-        <div class="track" aria-hidden="true"><span class="bar"></span></div>
-        <p>Machine learning, high performance computing, statistical methods, algorithms and numerical computation.</p>
-      </article>
-
-      <article class="stint" style="--start: 40; --end: 66">
-        <h3>SWE II / Backend Engineer, Edodwaja</h3>
-        <p class="when">Hyderabad, India. May 2023 – Jul 2025</p>
-        <div class="track" aria-hidden="true"><span class="bar"></span></div>
-        <ul>
-          <li>Python and SQL data pipelines on Databricks and Snowflake, processing 2M+ records a day.</li>
-          <li>50+ automated validation and monitoring checks that catch bad data before reports go out, replacing about 3 hours a day of manual QA.</li>
-        </ul>
-      </article>
-
-      <article class="stint" style="--start: 7; --end: 40">
-        <h3>Senior Software Engineer, Ivy Comptech</h3>
-        <p class="when">Hyderabad, India. Aug 2020 – May 2023</p>
-        <div class="track" aria-hidden="true"><span class="bar"></span></div>
-        <ul>
-          <li>Java/Spring Boot REST APIs and a MySQL-backed event processing service with idempotent handling, input validation, and RabbitMQ consumers with retries and circuit breakers.</li>
-          <li>Jenkins release automation that cut deployment time by about 35% and rollbacks by about 20%.</li>
-          <li>An LLM incident triage assistant (Python, GPT-3.5) built on internal runbooks, cutting diagnosis from about 2 hours to under 30 minutes.</li>
-          <li>Mentored junior engineers through code reviews on API design, logging and validation.</li>
-        </ul>
-      </article>
-
-      <div class="earlier">
-        <p>B.Tech Electronics &amp; Communication Engineering, MRCET, India</p>
-        <p>Certifications: Dataiku Advanced Designer (2024), Dataiku ML Practitioner (2024)</p>
       </div>
     </section>
 
-    <section class="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">Skills</h2>
-      <dl>
-        <dt>Backend</dt>
-        <dd>Java, Spring Boot, REST APIs, RabbitMQ, PostgreSQL, MySQL</dd>
-        <dt>Data</dt>
-        <dd>Python, SQL, Databricks, Snowflake, scikit-learn</dd>
-        <dt>Testing and delivery</dt>
-        <dd>JUnit, Testcontainers, Docker, Jenkins, GitHub Actions, Maven, AWS</dd>
-      </dl>
+    <section class="section section-alt" id="experience" aria-labelledby="experience-title">
+      <div class="section-inner">
+        <h2 id="experience-title">Experience and education</h2>
+        <p class="section-lead">Five years in industry, then a master's in Dublin.</p>
+
+        <ol class="axis" aria-hidden="true">
+          <li>2020</li><li>2021</li><li>2022</li><li>2023</li><li>2024</li><li>2025</li><li>2026</li>
+        </ol>
+
+        <div class="timeline">
+          <article class="stint stint-study reveal" style="--start: 68; --end: 80">
+            <p class="when">Sep 2025 – Sep 2026</p>
+            <h3>MSc Data &amp; Computational Science</h3>
+            <p class="org">University College Dublin, Dublin, Ireland</p>
+            <div class="track" aria-hidden="true"><span class="bar"></span></div>
+            <p>Machine learning, high performance computing, statistical methods, algorithms and numerical computation.</p>
+          </article>
+
+          <article class="stint reveal" style="--start: 40; --end: 66">
+            <p class="when">May 2023 – Jul 2025</p>
+            <h3>SWE II / Backend Engineer</h3>
+            <p class="org">Edodwaja, Hyderabad, India</p>
+            <div class="track" aria-hidden="true"><span class="bar"></span></div>
+            <ul>
+              <li>Python and SQL data pipelines on Databricks and Snowflake, processing 2M+ records a day.</li>
+              <li>50+ automated validation and monitoring checks that catch bad data before reports go out, replacing about 3 hours a day of manual QA.</li>
+            </ul>
+          </article>
+
+          <article class="stint reveal" style="--start: 7; --end: 40">
+            <p class="when">Aug 2020 – May 2023</p>
+            <h3>Senior Software Engineer</h3>
+            <p class="org">Ivy Comptech, Hyderabad, India</p>
+            <div class="track" aria-hidden="true"><span class="bar"></span></div>
+            <ul>
+              <li>Java/Spring Boot REST APIs and a MySQL-backed event processing service with idempotent handling, input validation, and RabbitMQ consumers with retries and circuit breakers.</li>
+              <li>Jenkins release automation that cut deployment time by about 35% and rollbacks by about 20%.</li>
+              <li>An LLM incident triage assistant (Python, GPT-3.5) built on internal runbooks, cutting diagnosis from about 2 hours to under 30 minutes.</li>
+              <li>Mentored junior engineers through code reviews on API design, logging and validation.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="earlier">
+          <p>B.Tech Electronics &amp; Communication Engineering, MRCET, India</p>
+          <p>Certifications: Dataiku Advanced Designer (2024), Dataiku ML Practitioner (2024)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section-inner">
+        <h2 id="skills-title">Skills</h2>
+        <div class="skill-groups">
+          <div class="skill-group reveal">
+            <h3>Backend</h3>
+            <ul class="badges badges-large">
+              <li>Java</li><li>Spring Boot</li><li>REST APIs</li><li>RabbitMQ</li><li>PostgreSQL</li><li>MySQL</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Data</h3>
+            <ul class="badges badges-large">
+              <li>Python</li><li>SQL</li><li>Databricks</li><li>Snowflake</li><li>scikit-learn</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Testing and delivery</h3>
+            <ul class="badges badges-large">
+              <li>JUnit</li><li>Testcontainers</li><li>Docker</li><li>Jenkins</li><li>GitHub Actions</li><li>Maven</li><li>AWS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="section-inner">
+        <h2 id="contact-title">Get in touch</h2>
+        <p class="section-lead">Email is the quickest way to reach me.</p>
+        <p class="contact-buttons">
+          <a class="button button-light" href="mailto:gvssripal@gmail.com">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3h13v10h-13z M1.5 3.5l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            gvssripal@gmail.com
+          </a>
+          <a class="button button-outline" href="https://www.linkedin.com/in/saisripalg/">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="5" r="1" fill="currentColor"/><path d="M5 7.2v4.6 M8 11.8V9.4c0-1.3.7-2.1 1.7-2.1s1.6.7 1.6 2v2.5 M8 7.2v4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            LinkedIn
+          </a>
+          <a class="button button-outline" href="https://github.com/QuestyQ">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+        </p>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <a href="https://github.com/QuestyQ/resume-dashboard">Source on GitHub</a>
+  <footer class="footer">
+    <div class="section-inner">
+      <span>Sripal Gurijala, Dublin</span>
+      <a href="https://github.com/QuestyQ/resume-dashboard">Source on GitHub</a>
+    </div>
   </footer>
 </body>
 </html>
