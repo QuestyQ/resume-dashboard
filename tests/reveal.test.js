@@ -5,8 +5,9 @@ import { readFileSync } from 'node:fs';
 const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-const motionBlocks = [...css.matchAll(/@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/g)].map((m) => m[1]);
-const cssOutsideMotion = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, '');
+const motionMatches = [...css.matchAll(/@media (?:screen and )?\(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/g)];
+const motionBlocks = motionMatches.map((m) => m[1]);
+const cssOutsideMotion = css.replace(/@media (?:screen and )?\(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, '');
 
 test('page loads the reveal script', () => {
   assert.match(html, /<script\b[^>]*src="reveal\.js"[^>]*><\/script>/);
@@ -22,4 +23,12 @@ test('reveal only hides content when JavaScript has run', () => {
 
 test('nothing is hidden for people who prefer reduced motion', () => {
   assert.doesNotMatch(cssOutsideMotion, /\.reveal[^{]*\{[^}]*opacity:\s*0[;\s]/);
+});
+
+test('printing shows everything, even sections not yet scrolled to', () => {
+  const hidingBlocks = motionMatches.filter((m) => /opacity:\s*0[;\s]|scaleX\(0\)/.test(m[1]));
+  assert.ok(hidingBlocks.length > 0, 'no hiding block found');
+  for (const m of hidingBlocks) {
+    assert.match(m[0].split('{')[0], /@media screen and /, 'hidden reveal state would apply when printing');
+  }
 });
