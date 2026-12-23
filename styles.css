@@ -1,0 +1,349 @@
+/* Roster-board palette: cool paper, navy ink, cobalt for links and live progress. */
+:root {
+  color-scheme: light dark;
+  --paper: #f5f7fa;
+  --ink: #142033;
+  --muted: #536175;
+  --rule: #d6dce4;
+  --accent: #2350c8;
+  --block: #6f88b0;
+
+  /* Timetable lettering for headings, the system sans for reading. */
+  --display: Bahnschrift, "DIN Alternate", "DIN 2014", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --measure: 48rem;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --label-col: 13rem;
+  --months: 84; /* Jan 2020 to Jan 2027 on the timeline */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1622;
+    --ink: #e6ebf2;
+    --muted: #9aa6b8;
+    --rule: #263244;
+    --accent: #7fa2ff;
+    --block: #52699a;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.intro,
+main,
+footer {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Intro */
+
+.intro {
+  padding-top: clamp(3rem, 12vh, 7rem);
+}
+
+.intro h1 {
+  font-size: clamp(3rem, 13vw, 5.75rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.pitch {
+  max-width: 38ch;
+  margin: 1.25rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.where {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Sections */
+
+main > section {
+  margin-top: clamp(3.5rem, 9vw, 5.5rem);
+}
+
+main h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Projects */
+
+.project {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.project h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.35rem 0 0;
+}
+
+.project-body p {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.project-body p + p {
+  margin-top: 0.6rem;
+}
+
+.stack {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family: var(--display);
+  font-size: 0.975rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress progress {
+  width: 100%;
+  max-width: 22rem;
+  height: 10px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--rule);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.progress progress::-webkit-progress-bar {
+  background: var(--rule);
+  border-radius: 2px;
+}
+
+.progress progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.progress progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Experience and education: each stint is a block on a shared year grid. */
+
+.axis {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.axis li {
+  padding-left: 0.35rem;
+  border-left: 1px solid var(--rule);
+}
+
+.stint {
+  padding-block: 1.25rem;
+}
+
+.stint h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.when {
+  margin: 0.2rem 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  height: 12px;
+  margin-bottom: 0.85rem;
+  background:
+    linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat,
+    repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / 7));
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--start) / var(--months) * 100%);
+  width: calc((var(--end) - var(--start)) / var(--months) * 100%);
+  border-radius: 2px;
+  background: var(--block);
+  transform-origin: left center;
+}
+
+.stint-study .bar {
+  border: 1px solid var(--block);
+  background: repeating-linear-gradient(135deg, var(--block) 0 3px, transparent 3px 6px);
+}
+
+.stint p:last-child,
+.stint ul {
+  margin: 0;
+}
+
+.stint ul {
+  padding-left: 1.1rem;
+}
+
+.stint li + li {
+  margin-top: 0.35rem;
+}
+
+.earlier {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.earlier p {
+  margin: 0;
+}
+
+.earlier p + p {
+  margin-top: 0.3rem;
+}
+
+/* The one moment of motion: the roster draws itself, oldest first. */
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    animation: draw 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .stint:nth-of-type(2) .bar {
+    animation-delay: 0.15s;
+  }
+
+  .stint:nth-of-type(1) .bar {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Skills */
+
+.skills dl {
+  margin: 0;
+}
+
+.skills dt {
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.skills dd {
+  margin: 0 0 0.75rem;
+}
+
+/* Footer */
+
+footer {
+  margin-block: clamp(4rem, 10vw, 6rem) 3rem;
+  font-size: 0.9375rem;
+}
+
+footer a {
+  display: inline-block;
+  padding-top: 1.25rem;
+}
+
+@media (min-width: 720px) {
+  .project {
+    grid-template-columns: var(--label-col) 1fr;
+  }
+
+  .skills dl {
+    display: grid;
+    grid-template-columns: var(--label-col) 1fr;
+    gap: 0.6rem 2rem;
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+}
