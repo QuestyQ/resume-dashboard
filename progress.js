@@ -15,7 +15,7 @@ export function summariseMilestones(data) {
 }
 
 export function renderProgress(el, summary) {
-  el.textContent = `${summary.title}: ${summary.closed} of ${summary.total} tasks done`;
+  el.textContent = `${summary.title}, ${summary.closed} of ${summary.total} tasks done`;
 
   const bar = document.createElement('progress');
   bar.max = summary.total || 1;
