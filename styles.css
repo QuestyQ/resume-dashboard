@@ -622,6 +622,36 @@ img {
   margin: 2rem 0 0;
 }
 
+/* The one motion idea: cards fade in, and each roster bar draws itself
+   when its card arrives. Hidden states exist only under html.js. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .js .reveal.is-visible {
+    opacity: 1;
+  }
+
+  .js .cards .reveal:nth-child(2) {
+    transition-delay: 0.08s;
+  }
+
+  .js .cards .reveal:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+
+  .js .stint .bar {
+    transform: scaleX(0);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+  }
+
+  .js .stint.is-visible .bar {
+    transform: none;
+  }
+}
+
 /* Footer */
 
 .footer {
